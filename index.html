@@ -300,18 +300,23 @@
       .brand h1 { font-size: 20px; }
     }
 
-    /* 주제 선택란 (전체 폭) */
+    /* 주제 선택란 (전체 폭) + 📩 새 글 문자전송 버튼 */
     .topic-row {
       max-width: 880px;
       margin: 0 auto;
       padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .topic-select {
       -webkit-appearance: none;
       appearance: none;
       display: block;
-      width: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
       background: var(--surface) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='M1.6 1.6 7.5 7.5 13.4 1.6' fill='none' stroke='%23D95D39' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
       border: 2px solid var(--accent);
       border-radius: 999px;
@@ -327,6 +332,33 @@
       letter-spacing: -0.01em;
     }
     .topic-select:focus { box-shadow: 0 0 0 4px var(--accent-soft); }
+
+    /* 📩 새 글 문자전송 버튼 (주제 선택 옆) */
+    .sms-btn {
+      flex: 0 0 auto;
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      padding: 0 14px;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--deep, #A8431F);
+      box-shadow: 0 3px 12px rgba(217, 93, 57, 0.13);
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .sms-btn:hover { background: var(--accent-soft); }
+    .sms-btn:active { background: var(--accent-soft); }
+    .sms-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* 탭 (한 줄 둥근 버튼 4개) */
     nav.tab-nav {
@@ -1504,6 +1536,7 @@
 
     <div class="topic-row">
       <select id="topic-select" class="topic-select" aria-label="주제 선택"></select>
+      <button type="button" id="sms-btn" class="sms-btn" onclick="sendNewPostSms()" aria-label="지금 고른 주제의 새 글을 문자로 알리기" title="새 글을 문자로 알리기">📩 문자전송</button>
     </div>
 
     <nav class="tab-nav" aria-label="학습 메뉴">
@@ -2892,6 +2925,37 @@
         selectStance(card.id === 'card-agree' ? 'agree' : 'disagree');
       }
     });
+
+    /* ============================================================
+       📩 새 글 문자전송 — 지금 고른 주제와 앱 주소를 기본 문자 앱에 채워요.
+       iOS Safari/홈 화면 앱은 sms:&body=, Android는 sms:?body= 형식입니다.
+       ============================================================ */
+    const SMS_APP_NAME = "채원's 문해력 쑥쑥 뉴스";
+    const SMS_APP_URL = 'https://supermom82.github.io/chaewon-news/';
+
+    function buildNewPostSms() {
+      const t = DATA[cur] || DATA[DATA.length - 1];
+      const topicName = t ? (t.menu || t.title || '') : '';
+      return '[' + SMS_APP_NAME + '] 새 글이 올라왔어요!\n' + topicName + '\n' + SMS_APP_URL;
+    }
+
+    function buildNewPostSmsUri() {
+      const body = encodeURIComponent(buildNewPostSms());
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      return 'sms:' + (isIOS ? '&' : '?') + 'body=' + body;
+    }
+
+    function sendNewPostSms() {
+      const uri = buildNewPostSmsUri();
+      const a = document.createElement('a');
+      a.href = uri;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
 
     function boot() {
       const sel = $('topic-select');
