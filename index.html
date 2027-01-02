@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="채원즈 뉴스" />
   <meta name="theme-color" content="#FAF7F2" />
-  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="manifest" href="manifest.webmanifest?v=20270102c" />
   <link rel="icon" type="image/png" href="icons/icon-192.png?v=3" />
   <link rel="apple-touch-icon" href="icons/icon-192.png?v=3" />
   <style>
@@ -359,6 +359,151 @@
     .sms-btn:hover { background: var(--accent-soft); }
     .sms-btn:active { background: var(--accent-soft); }
     .sms-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 📤 새 글 알림전송 모달 (카카오톡 공유 · 문자) */
+    .notify-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      background: rgba(36, 33, 30, 0.45);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+    .notify-backdrop { position: absolute; inset: 0; }
+    .notify-sheet {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 17px 18px 18px;
+      animation: notify-pop 0.16s ease-out;
+    }
+    @keyframes notify-pop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .notify-head { display: flex; align-items: flex-start; gap: 8px; }
+    .notify-head h2 {
+      flex: 1 1 auto;
+      margin: 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.35;
+      color: var(--deep);
+      word-break: keep-all;
+    }
+    .notify-close {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      margin: -3px -4px 0 0;
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .notify-lead {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+    .notify-topic-label {
+      margin: 12px 0 0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink-faint);
+    }
+    .notify-topic {
+      margin: 4px 0 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 93, 57, 0.22);
+      color: var(--deep);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .notify-actions { display: grid; gap: 8px; margin-top: 14px; }
+    .notify-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .notify-btn-kakao {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(217, 93, 57, 0.28);
+    }
+    .notify-btn-kakao:active { transform: translateY(1px); }
+    .notify-btn-sms {
+      border: 1.5px solid var(--accent);
+      background: #fff;
+      color: var(--deep);
+    }
+    .notify-btn-sms:active { background: var(--accent-soft); }
+    .notify-btn:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+    .notify-note {
+      margin: 10px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink-faint);
+      text-align: center;
+      word-break: keep-all;
+    }
+    .notify-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      z-index: 110;
+      transform: translate(-50%, 8px);
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--tip-bg);
+      color: var(--tip-ink);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .notify-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    body.notify-modal-open { overflow: hidden; }
 
     /* 탭 (한 줄 둥근 버튼 4개) */
     nav.tab-nav {
@@ -1602,6 +1747,7 @@
       }
       header.app-header, nav.tab-nav, main.wrap, footer.app-foot, #word-tip { display: none !important; }
       .install-btn, .install-modal, .install-toast { display: none !important; }
+      .notify-modal, .notify-modal *, .notify-toast { display: none !important; }
       #print-area { display: block !important; }
       #print-area .ps-head, #print-area .ps-grid, #print-area .ps-card,
       #print-area .ps-ops, #print-area .ps-write { break-inside: avoid; page-break-inside: avoid; }
@@ -1634,7 +1780,7 @@
 
     <div class="topic-row">
       <select id="topic-select" class="topic-select" aria-label="주제 선택"></select>
-      <button type="button" id="sms-btn" class="sms-btn" onclick="sendNewPostSms()" aria-label="지금 고른 주제의 새 글을 문자로 알리기" title="새 글을 문자로 알리기">📩 문자전송</button>
+      <button type="button" id="sms-btn" class="sms-btn" onclick="openNotifyModal()" aria-label="지금 고른 주제의 새 글을 카카오톡·문자로 알리기" title="새 글을 카카오톡·문자로 알리기">📤 알림전송</button>
     </div>
 
     <nav class="tab-nav" aria-label="학습 메뉴">
@@ -1896,6 +2042,26 @@
     </div>
   </div>
   <div id="install-toast" class="install-toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= 📤 새 글 알림전송 (카카오톡 공유 · 문자) ================= -->
+  <div id="notify-modal" class="notify-modal hidden" role="dialog" aria-modal="true" aria-labelledby="notify-title" aria-hidden="true">
+    <div class="notify-backdrop" onclick="closeNotifyModal()"></div>
+    <div class="notify-sheet" role="document">
+      <div class="notify-head">
+        <h2 id="notify-title">📤 새 글 알림 보내기</h2>
+        <button type="button" class="notify-close" onclick="closeNotifyModal()" aria-label="닫기">✕</button>
+      </div>
+      <p class="notify-lead">지금 고른 주제를 카카오톡이나 문자로 알려요.</p>
+      <div class="notify-topic-label">지금 고른 주제</div>
+      <div id="notify-topic" class="notify-topic"></div>
+      <div class="notify-actions">
+        <button type="button" id="notify-kakao-btn" class="notify-btn notify-btn-kakao" onclick="shareNewPost()">💬 카카오톡 · 공유</button>
+        <button type="button" id="notify-sms-btn" class="notify-btn notify-btn-sms" onclick="sendNewPostSms()">📩 문자 보내기</button>
+      </div>
+      <p class="notify-note">카카오톡을 고르면 친구·단체방에 바로 보낼 수 있어요.</p>
+    </div>
+  </div>
+  <div id="notify-toast" class="notify-toast" role="status" aria-live="polite"></div>
 
   <script>
     /* ============================================================
@@ -3483,16 +3649,25 @@
     });
 
     /* ============================================================
-       📩 새 글 문자전송 — 지금 고른 주제와 앱 주소를 기본 문자 앱에 채워요.
-       iOS Safari/홈 화면 앱은 sms:&body=, Android는 sms:?body= 형식입니다.
+       📤 새 글 알림전송 — 지금 고른 주제와 앱 주소를 카카오톡(공유)이나 문자로 알려요.
+       문자 URI: iOS Safari/홈 화면 앱은 sms:&body=, Android는 sms:?body= 형식입니다.
        ============================================================ */
     const SMS_APP_NAME = "채원's 문해력 쑥쑥 뉴스";
     const SMS_APP_URL = 'https://supermom82.github.io/chaewon-news/';
+    let notifyLastFocus = null;
+
+    function buildNewPostTopic() {
+      const t = DATA[cur] || DATA[DATA.length - 1];
+      return t ? (t.menu || t.title || '') : '';
+    }
 
     function buildNewPostSms() {
-      const t = DATA[cur] || DATA[DATA.length - 1];
-      const topicName = t ? (t.menu || t.title || '') : '';
-      return '[' + SMS_APP_NAME + '] 새 글이 올라왔어요!\n' + topicName + '\n' + SMS_APP_URL;
+      return '[' + SMS_APP_NAME + '] 새 글이 올라왔어요!\n' + buildNewPostTopic() + '\n' + SMS_APP_URL;
+    }
+
+    /* 카카오톡 공유에 넘기는 값 — 문자 본문과 같은 문구를 씁니다. */
+    function buildNewPostShare() {
+      return { title: SMS_APP_NAME, text: buildNewPostSms() };
     }
 
     function buildNewPostSmsUri() {
@@ -3503,6 +3678,79 @@
       return 'sms:' + (isIOS ? '&' : '?') + 'body=' + body;
     }
 
+    function openNotifyModal() {
+      const modal = $('notify-modal');
+      if (!modal) return;
+      const topicEl = $('notify-topic');
+      if (topicEl) topicEl.textContent = buildNewPostTopic();
+      notifyLastFocus = document.activeElement;
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('notify-modal-open');
+      const kakaoBtn = $('notify-kakao-btn');
+      if (kakaoBtn && kakaoBtn.focus) kakaoBtn.focus();
+    }
+
+    function closeNotifyModal() {
+      const modal = $('notify-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('notify-modal-open');
+      const back = notifyLastFocus;
+      notifyLastFocus = null;
+      if (back && back.focus && document.contains(back)) {
+        try { back.focus(); } catch (e) {}
+      }
+    }
+
+    function showNotifyToast(msg) {
+      const el = $('notify-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showNotifyToast.timer);
+      showNotifyToast.timer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+    }
+
+    async function copyNotifyFallback() {
+      const text = buildNewPostSms();
+      let copied = false;
+      try { copied = await copyText(text); } catch (e) { copied = false; }
+      showNotifyToast(copied
+        ? '알림 문구가 복사되었어요. 카카오톡에 붙여 넣어 주세요!'
+        : '알림 문구를 복사하지 못했어요. 문자 보내기를 이용해 주세요.');
+    }
+
+    /* 💬 카카오톡 · 공유 — 휴대폰 브라우저의 기본 공유 창(카카오톡 포함)을 엽니다. */
+    function shareNewPost() {
+      const payload = buildNewPostShare();
+      if (navigator.share) {
+        let p = null;
+        try {
+          p = navigator.share(payload);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          copyNotifyFallback();
+          return;
+        }
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            closeNotifyModal();
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyNotifyFallback();
+          });
+        } else {
+          closeNotifyModal();
+        }
+        return;
+      }
+      /* 데스크톱처럼 공유 창이 없는 환경: 문구를 복사해 두고 토스트로 알려요. */
+      copyNotifyFallback();
+    }
+
+    /* 📩 문자 보내기 — 기본 문자 앱에 같은 문구를 채워 엽니다. */
     function sendNewPostSms() {
       const uri = buildNewPostSmsUri();
       const a = document.createElement('a');
@@ -3511,7 +3759,12 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
+      closeNotifyModal();
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNotifyModal();
+    });
 
     function boot() {
       const sel = $('topic-select');
