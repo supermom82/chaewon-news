@@ -891,6 +891,44 @@
       color: var(--accent);
       line-height: 1;
     }
+    /* 낱말을 어떻게 쓰는지 보여 주는 예문 (예문이 있는 낱말에서만 나옵니다) */
+    .vc-example {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+    .vc-example b {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--ink-faint);
+    }
+    /* 낱말의 유래 (외래어처럼 유래를 알려 주는 낱말에서만 나옵니다) */
+    .vc-origin {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+    .vc-origin b {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--deep);
+    }
 
     /* ================= 단어매칭 ================= */
     .score-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -1113,6 +1151,64 @@
     .ch-fb.ok { color: var(--done); }
     .ch-fb.ng { color: var(--warn); }
     .ch-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+
+    /* ================= 내용 이해 문제 ================= */
+    .mcq-list { margin-top: 15px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    @media (min-width: 640px) { .mcq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .mcq-item {
+      min-width: 0;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .mcq-item.ok { border-color: var(--done); background: var(--done-soft); }
+    .mcq-item.ng { border-color: var(--warn); background: var(--warn-soft); animation: shake .42s ease; }
+    .mcq-item.revealed { border-color: var(--line); background: var(--surface-muted); }
+
+    .mcq-q {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin: 0;
+      font-size: 14.5px; font-weight: 800; line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .mcq-q .ch-num { margin-top: 2px; }
+    .mcq-item.ok .ch-num { background: var(--done); color: #fff; }
+    .mcq-choices { margin-top: 10px; display: grid; gap: 7px; }
+    .mcq-choice {
+      display: flex; align-items: flex-start; gap: 8px;
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px; font-weight: 600; line-height: 1.5;
+      color: var(--ink-sub);
+      text-align: left;
+      word-break: keep-all;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .mcq-choice:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
+    .mcq-choice .mcq-num {
+      width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px;
+      border-radius: 50%;
+      background: var(--surface-muted); color: var(--ink-faint);
+      font-size: 11px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mcq-choice.correct { border-color: var(--done); background: var(--done-soft); color: var(--ink); }
+    .mcq-choice.correct .mcq-num { background: var(--done); color: #fff; }
+    .mcq-choice.wrong { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+    .mcq-choice.wrong .mcq-num { background: var(--warn); color: #fff; }
+    .mcq-choice[disabled] { cursor: default; }
+    .mcq-fb { margin: 8px 0 0; font-size: 12.5px; font-weight: 800; line-height: 1.5; color: var(--ink-sub); }
+    .mcq-fb.ok { color: var(--done); }
+    .mcq-fb.ng { color: var(--warn); }
 
     /* ================= 토론대장 ================= */
     .debate-q {
@@ -1378,6 +1474,8 @@
     .ps-mean { margin-top: 0.3mm; font-size: 7.9pt; line-height: 1.34; color: #1C1917; word-break: keep-all; }
     .ps-fam { margin-top: 0.2mm; font-size: 7.1pt; line-height: 1.3; color: #57534E; word-break: keep-all; }
     .ps-fam b { color: #B45309; font-weight: 700; }
+    .ps-origin { margin-top: 0.2mm; font-size: 7.1pt; line-height: 1.3; color: #57534E; word-break: keep-all; }
+    .ps-origin b { color: #B45309; font-weight: 700; }
 
     /* ---------- 맨 아래: 토론대장 ---------- */
     .ps-debate { margin-top: 3.2mm; }
@@ -1478,7 +1576,7 @@
       color: #9CA3AF;
     }
 
-    /* ---------- 1·2학년(단아·채원)은 글자를 조금 크게 ---------- */
+    /* ---------- 1·2학년(채원)은 글자를 조금 크게 ---------- */
     .ps-topic { font-size: 14.2pt; }
     .ps-lead { font-size: 9pt; }
     .ps-body { font-size: 9.5pt; line-height: 1.52; }
@@ -1488,7 +1586,7 @@
     .ps-hanja { font-size: 9pt; }
     .ps-parts { font-size: 7.5pt; }
     .ps-mean { font-size: 8.6pt; line-height: 1.4; }
-    .ps-fam { font-size: 7.7pt; }
+    .ps-fam, .ps-origin { font-size: 7.7pt; }
     .ps-q-text { font-size: 11.6pt; }
     .ps-op li { font-size: 8.9pt; line-height: 1.4; }
     .ps-stance-label, .ps-write-label { font-size: 9.6pt; }
@@ -1629,6 +1727,25 @@
 
     <!-- ==================== 단어매칭 ==================== -->
     <section id="view-match" class="view hidden">
+      <!-- 내용 이해 문제 (문제 배열이 있는 주제에서만 보입니다) -->
+      <div class="card hidden" id="comp-card">
+        <div class="ch-head">
+          <div>
+            <h2 class="card-title">❓ 내용 이해 문제</h2>
+            <p class="card-desc">오늘의 뉴스를 잘 읽었는지 보기에서 알맞은 답을 골라 보세요.</p>
+          </div>
+          <div class="ch-score">맞춘 개수 <b id="mcq-score">0</b> / <span id="mcq-total">0</span></div>
+        </div>
+
+        <div id="mcq-list" class="mcq-list"></div>
+
+        <div class="ch-actions">
+          <button type="button" class="btn btn-quiet" onclick="initMcq()">🔁 다시 풀기</button>
+        </div>
+
+        <div id="mcq-result" class="match-result hidden" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="card">
         <h2 class="card-title">🎯 낱말과 뜻을 선으로 이어 보세요</h2>
         <p class="card-desc">왼쪽 낱말을 먼저 누르고, 이어서 오른쪽 뜻을 누르면 선이 그려져요.</p>
@@ -1889,6 +2006,209 @@
             '계절마다 다른 과일을 기다렸다 먹는 즐거움이 있어요.'
           ]
         }
+      },
+      /* 주제는 DATA 배열 뒤로 갈수록 최신입니다(주제 01 → 02 … 순서로 덧붙입니다).
+         화면의 주제 목록은 boot()에서 거꾸로 그려 최신 주제가 맨 위에 옵니다. */
+      {
+        id: 'escalator',
+        menu: '주제 02 - 에스컬레이터, 어떻게 타야 안전할까?',
+        badge: '주제 02 · 생활 / 안전',
+        title: '에스컬레이터, 어떻게 타야 안전할까?',
+        titleLines: ['에스컬레이터,', '어떻게 타야 안전할까?'],
+        sub: '노란 안전선 안쪽에 서서 손잡이를 꼭 잡는 방법을 알아볼까요?',
+        image: 'images/escalator-safety.png?v=20270102a',
+        imageAlt: '쇼핑몰 에스컬레이터 위에서 엄마와 두 아이가 노란 안전선 안쪽에 서서 손잡이를 잡고 있는 모습',
+        summary: '노란 안전선 안쪽에 바르게 서서 손잡이를 꼭 잡고, 신발과 옷이 틈새에 끼지 않게 조심해야 해요.',
+        body: [
+          '마트나 지하철에서 타는 에스컬레이터는 참 편리하지만, 장난을 치면 좁은 ' + w('틈새', '벌어진 사이의 아주 좁은 곳이에요.') + '에 발이나 물건이 끼는 사고가 날 수 있어요.',
+          '특히 어린이들에게 일어나는 사고는 거의 다 신발 때문이에요. 말랑말랑한 ' + w('고무', '말랑말랑하고 잘 늘어나는 재료예요. 신발 바닥이나 장화를 만들 때 써요.') + ' 신발이나 길게 풀린 신발 끈, 긴 바지가 틈새에 잘 빨려 들어가거든요.',
+          '안전하게 타려면 발판 가장자리의 노란 ' + w('안전선', '다치지 않게 조심하라고 표시해 둔 선이에요.') + ' 안쪽에 바르게 서고, 손잡이를 꼭 잡아야 해요. 에스컬레이터 위에서는 절대 걷거나 뛰면 안 돼요.',
+          '만약 신발이나 옷이 끼었다면 무리하게 당기지 말고 빨리 벗는 ' + w('신속', '아주 빠르고 재빠름이에요.') + '한 행동이 필요해요. 그리고 큰 소리로 주변에 ' + w('비상', '보통 때가 아닌 급하고 다급한 때예요.') + ' 정지 버튼을 눌러 달라고 ' + w('요청', '무엇을 해 달라고 부탁하는 일이에요.') + '하세요.'
+        ],
+        vocab: [
+          /* 틈새·고무는 한자가 없는 낱말이라 한자 자리에 낱말의 갈래(kind)를 보여 줍니다. */
+          { word: '틈새', kind: '순우리말', hanja: '', parts: [],
+            meaning: '벌어진 사이의 아주 좁은 곳이에요.',
+            example: '에스컬레이터 발판과 옆 벽 사이의 틈새에 신발 끈이 끼었어요.',
+            fam: [] },
+          { word: '고무', kind: '외래어', hanja: '', parts: [],
+            meaning: '말랑말랑하고 잘 늘어나는 재료예요. 신발 바닥이나 장화를 만들 때 써요.',
+            origin: '네덜란드어 ‘gom’(끈적한 나무 진액)에서 들어온 외래어예요.',
+            example: '비 오는 날에는 미끄럽지 않은 고무 장화를 신어요.',
+            fam: [] },
+          { word: '안전선', hanja: '安全線', parts: [['安', '편안 안'], ['全', '온전할 전'], ['線', '줄 선']],
+            meaning: '다치지 않게 조심하라고 표시해 둔 선이에요.',
+            example: '발판 가장자리의 노란 안전선 안쪽에 바르게 서요.',
+            fam: [['安', '안전'], ['全', '전체'], ['線', '노선']] },
+          { word: '신속', hanja: '迅速', parts: [['迅', '빠를 신'], ['速', '빠를 속']],
+            meaning: '아주 빠르고 재빠름을 뜻해요.',
+            example: '위험한 일이 생겼을 때는 당황하지 말고 신속히 대처해야 해요.',
+            fam: [['迅', '신속'], ['速', '속도']] },
+          { word: '비상', hanja: '非常', parts: [['非', '아닐 비'], ['常', '항상 상']],
+            meaning: '보통 때가 아닌 급하고 다급한 때예요.',
+            example: '불이 났을 때 비상 출구로 빨리 빠져나가요.',
+            fam: [['非', '비상'], ['常', '항상']] },
+          { word: '요청', hanja: '要請', parts: [['要', '구할 요'], ['請', '청할 청']],
+            meaning: '무엇을 해 달라고 부탁하는 일이에요.',
+            example: '비상 정지 버튼을 눌러 달라고 주변 사람에게 요청해요.',
+            fam: [['要', '필요'], ['請', '신청']] }
+        ],
+        /* 🎭 오늘의 낱말 6개를 모두 넣은 채원·엄마 2인 대본 (낭독용) */
+        dialogue: {
+          lines: [
+            { who: '채원', tone: 'kid',
+              parts: ['엄마, 마트 에스컬레이터를 타면 발이 자꾸 미끄러져요!'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['그럴 땐 발판 가장자리의 노란 ', W('안전선'), ' 안쪽에 바르게 서야 한단다.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['손잡이는 꼭 잡아야 해요?'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['그럼. 손잡이를 꼭 잡고, 에스컬레이터 위에서는 절대 걷거나 뛰면 안 돼.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['말랑말랑한 신발은 왜 조심해야 해요?'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['말랑말랑한 ', W('고무'), ' 신발이나 풀린 신발 끈, 긴 바지는 발판 옆 좁은 ', W('틈새'), '에 잘 빨려 들어간단다.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['앗, 무서워요! 신발이 끼면 어떻게 해요?'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['무리하게 당기지 말고 ', W('신속'), '한 행동으로 벗어야 해. 그리고 큰 소리로 주변에 ', W('비상'), ' 정지 버튼을 눌러 달라고 ', W('요청'), '하렴.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['네! 노란 안전선 안쪽에 서서 손잡이를 꼭 잡고 탈게요!'] }
+          ]
+        },
+        match: [
+          { word: '틈새', meaning: '벌어진 사이의 아주 좁은 곳' },
+          { word: '고무', meaning: '말랑말랑하고 잘 늘어나는 재료' },
+          { word: '안전선', meaning: '다치지 않게 조심하라고 표시한 선' },
+          { word: '신속', meaning: '아주 빠르고 재빠름' },
+          { word: '비상', meaning: '보통 때가 아닌 급하고 다급한 때' },
+          { word: '요청', meaning: '무엇을 해 달라고 부탁하는 일' }
+        ],
+        /* ❓ 내용 이해 문제 (객관식) — 낱말 잇기·초성 퀴즈와 함께 퀴즈도전 탭에 나옵니다 */
+        quiz: [
+          { q: '에스컬레이터에서 장난을 치면 어떤 일이 일어날 수 있나요?',
+            choices: ['좁은 틈새에 발이나 물건이 끼어요', '에스컬레이터가 더 빨라져요', '손잡이가 뜨거워져요', '불이 저절로 나요'], answer: 0,
+            explain: '장난을 치면 좁은 틈새에 발이나 물건이 끼는 사고가 날 수 있어요.' },
+          { q: '어린이들의 에스컬레이터 사고가 거의 다 신발 때문인 까닭은 무엇인가요?',
+            choices: ['신발은 꼭 새것을 신어야 하기 때문이에요', '고무 신발이나 풀린 신발 끈, 긴 바지가 틈새에 잘 빨려 들어가기 때문이에요', '신발을 신으면 손잡이를 잡을 수 없기 때문이에요', '신발이 무거우면 걷기가 힘들기 때문이에요'], answer: 1,
+            explain: '말랑말랑한 고무 신발, 길게 풀린 신발 끈, 긴 바지가 틈새에 잘 빨려 들어가요.' },
+          { q: '에스컬레이터를 안전하게 타는 방법으로 알맞은 것은 무엇인가요?',
+            choices: ['발판 위에서 걷거나 뛰어요', '친구와 장난을 치며 올라가요', '노란 안전선 안쪽에 바르게 서고 손잡이를 꼭 잡아요', '손잡이를 놓고 두 발을 모아 서요'], answer: 2,
+            explain: '노란 안전선 안쪽에 바르게 서고, 손잡이를 꼭 잡아야 해요.' },
+          { q: '신발이나 옷이 에스컬레이터에 끼었다면 어떻게 해야 하나요?',
+            choices: ['힘껏 당겨서 빼요', '가만히 서서 사람을 기다려요', '신속한 행동으로 벗고, 주변에 비상 정지 버튼을 눌러 달라고 요청해요', '에스컬레이터 위에서 뛰어내려요'], answer: 2,
+            explain: '무리하게 당기지 말고 신속한 행동으로 벗은 뒤, 큰 소리로 비상 정지 버튼을 눌러 달라고 요청해요.' }
+        ],
+        debate: {
+          q: '에스컬레이터에서 친구가 장난을 치며 뛰어올라가려 한다면, 내가 어떻게 말해주면 좋을까요?',
+          agree: [
+            '에스컬레이터 위에서 뛰면 크게 다칠 수 있으니 안전하게 타자고 꼭 말해 줄 거예요.',
+            '친구가 장난을 치다 넘어지면 내 마음도 아프니까 장난치지 말라고 말릴 거예요.',
+            '친구가 내 말을 안 들으면 가까이 있는 어른께도 바로 알려서 막을 거예요.'
+          ],
+          disagree: [
+            '친구가 화를 낼까 봐 괜히 말했다가 다툴 것 같아서 말하지 않을 거예요.',
+            '내가 말해도 친구가 안 들을 것 같아서 혼자만 안전하게 탈 거예요.',
+            '친구가 어른께 혼날까 봐 그냥 모른 척하고 있을 거예요.'
+          ]
+        }
+      },
+      {
+        id: 'toy-patience',
+        menu: '주제 03 - 방 구석의 유행 지난 장난감, 결국 쓰레기가 된다면?',
+        badge: '주제 03 · 생활 / 경제',
+        title: '방 구석의 유행 지난 장난감, 결국 쓰레기가 된다면?',
+        titleLines: ['방 구석의 유행 지난 장난감,', '결국 쓰레기가 된다면?'],
+        sub: '버려지는 낭비 대신, 미래의 나에게 진짜 선물을 해 볼까요?',
+        image: 'images/toy-patience.png?v=20270102a',
+        imageAlt: '햇살 드는 방 바닥에 앉아 장난감 상자를 바라보며 생각하는 아이와, 미래의 나에게 선물 상자를 건네는 모습이 담긴 생각 풍선 그림',
+        summary: '유행 따라 산 장난감이 버려지는 낭비를 줄이고, 인내심을 길러 미래의 나에게 더 멋진 선물을 해 보아요.',
+        body: [
+          '내 방 서랍이나 장난감 상자를 열어 보면, 한때 엄청난 ' + w('유행', '한때 많은 사람들이 좋아해서 널리 퍼지는 일이에요.') + '을 해서 꼭 갖고 싶었던 물건들이 쌓여 있곤 해요. 그중에는 몇 번 가지고 놀지도 않은 채 먼지가 쌓여 ' + w('방치', '돌보지 않고 그냥 내버려 두는 일이에요.') + '된 장난감도 참 많지요.',
+          '시간이 지나면 싫증이 난 장난감들은 결국 집 밖으로 버려져 쓰레기가 되고 말아요. 소중히 모은 돈으로 산 물건이 금방 버려지니, 돈도 물건도 모두 아까운 경제적 ' + w('낭비', '돈이나 물건을 쓸데없이 함부로 쓰는 일이에요.') + '가 되는 셈이에요.',
+          '물건을 고르기 전에 "한 살 많은 언니가 되어도 내가 이걸 아낄까?" 하고 한 번만 더 생각해 보세요. 지금 당장 사고 싶은 마음을 참는 ' + w('인내심', '하고 싶은 마음을 꾹 참고 견디는 마음이에요.') + '을 기르면, 금방 버려질 물건에 돈을 쓰지 않을 수 있어요.',
+          '오늘 잠깐 참아 낸 힘은 사라지지 않고 차곡차곡 모여서, 더 자란 ' + w('미래', '앞으로 다가올 아직 오지 않은 때예요.') + '의 나에게 정말 멋지고 오래 남는 선물이 되어 돌아온답니다.'
+        ],
+        vocab: [
+          { word: '유행', hanja: '流行', parts: [['流', '흐를 류'], ['行', '다닐 행']],
+            meaning: '한때 많은 사람들이 좋아해서 널리 퍼지는 일이에요.',
+            example: '작년에는 공룡 장난감이 엄청난 유행을 했어요.',
+            fam: [['流', '유행'], ['行', '여행']] },
+          { word: '방치', hanja: '放置', parts: [['放', '놓을 방'], ['置', '둘 치']],
+            meaning: '돌보지 않고 그냥 내버려 두는 일이에요.',
+            example: '서랍 속에 방치된 장난감에 먼지가 수북이 쌓였어요.',
+            fam: [['放', '방학'], ['置', '위치']] },
+          { word: '낭비', hanja: '浪費', parts: [['浪', '물결 랑'], ['費', '쓸 비']],
+            meaning: '돈이나 물건을 쓸데없이 함부로 쓰는 일이에요.',
+            example: '안 가지고 노는 장난감을 또 사면 돈을 낭비하게 돼요.',
+            fam: [['浪', '낭비'], ['費', '비용']] },
+          { word: '인내심', hanja: '忍耐心', parts: [['忍', '참을 인'], ['耐', '견딜 내'], ['心', '마음 심']],
+            meaning: '하고 싶은 마음을 꾹 참고 견디는 마음이에요.',
+            example: '장난감을 당장 사고 싶은 마음을 꾹 참는 인내심을 길러요.',
+            fam: [['忍', '인내'], ['耐', '내구성'], ['心', '중심']] },
+          { word: '미래', hanja: '未來', parts: [['未', '아닐 미'], ['來', '올 래']],
+            meaning: '앞으로 다가올 아직 오지 않은 때예요.',
+            example: '오늘 참아 낸 힘은 미래의 나에게 멋진 선물이 돼요.',
+            fam: [['未', '미래'], ['來', '내일']] }
+        ],
+        /* 🎭 오늘의 낱말 5개를 모두 넣은 채원·엄마 2인 대본 (낭독용) */
+        dialogue: {
+          lines: [
+            { who: '채원', tone: 'kid',
+              parts: ['엄마, 장난감 상자를 열었더니 안 가지고 노는 장난감이 이렇게 많아요!'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['한때 엄청난 ', W('유행'), '을 해서 꼭 갖고 싶다던 장난감들이란다.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['몇 번 안 놀았는데 먼지가 쌓여 ', W('방치'), '돼 있네요.'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['그래. 이제 싫증이 나서 버려지면 돈도 물건도 아까운 ', W('낭비'), '가 되고 말지.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['그럼 처음부터 안 샀어야 했나요?'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['물건을 고르기 전에 "한 살 많은 언니가 되어도 내가 이걸 아낄까?" 하고 한 번만 더 생각해 보렴.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['당장 갖고 싶은 마음을 참는 ', W('인내심'), '이 필요하겠어요!'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['맞아. 오늘 참아 낸 힘은 차곡차곡 모여서, 더 자란 ', W('미래'), '의 나에게 멋진 선물이 된단다.'] },
+            { who: '채원', tone: 'kid',
+              parts: ['네! 이제 물건을 고를 때 한 살 많은 언니처럼 생각해 볼게요!'] }
+          ]
+        },
+        match: [
+          { word: '유행', meaning: '한때 많은 사람들이 좋아해서 널리 퍼지는 일' },
+          { word: '방치', meaning: '돌보지 않고 그냥 내버려 두는 일' },
+          { word: '낭비', meaning: '돈이나 물건을 쓸데없이 함부로 쓰는 일' },
+          { word: '인내심', meaning: '하고 싶은 마음을 꾹 참고 견디는 마음' },
+          { word: '미래', meaning: '앞으로 다가올 아직 오지 않은 때' }
+        ],
+        /* ❓ 내용 이해 문제 (객관식) — 낱말 잇기·초성 퀴즈와 함께 퀴즈도전 탭에 나옵니다 */
+        quiz: [
+          { q: '내 방 서랍이나 장난감 상자에 있던 장난감은 어떻게 되곤 하나요?',
+            choices: ['몇 번 가지고 놀지도 않은 채 먼지가 쌓여 방치돼요', '날마다 새것처럼 반짝여요', '저절로 다른 장난감으로 바뀌어요', '친구들이 모두 가져가요'], answer: 0,
+            explain: '한때 유행해서 꼭 갖고 싶었던 장난감도 몇 번 놀지 않은 채 먼지가 쌓여 방치되곤 해요.' },
+          { q: '싫증이 난 장난감이 결국 집 밖으로 버려지면 무엇이 되나요?',
+            choices: ['더 비싼 보물', '아까운 경제적 낭비', '새로운 선물', '돈을 벌어 주는 물건'], answer: 1,
+            explain: '소중히 모은 돈으로 산 물건이 금방 버려지니 돈도 물건도 아까운 경제적 낭비가 돼요.' },
+          { q: '물건을 고르기 전에 어떤 생각을 해 보라고 했나요?',
+            choices: ['"친구가 가진 것보다 더 비싼가?"', '"한 살 많은 언니가 되어도 내가 이걸 아낄까?"', '"오늘 당장 얼마나 빨리 살 수 있나?"', '"상자 색깔이 예쁜가?"'], answer: 1,
+            explain: '물건을 고르기 전에 "한 살 많은 언니가 되어도 내가 이걸 아낄까?" 하고 한 번만 더 생각해 보세요.' },
+          { q: '오늘 잠깐 참아 낸 힘은 나중에 어떻게 되나요?',
+            choices: ['그냥 사라져 버려요', '더 자란 미래의 나에게 멋진 선물이 되어 돌아와요', '친구에게 빌려줘야 해요', '장난감 상자를 더 무겁게 만들어요'], answer: 1,
+            explain: '오늘 참아 낸 힘은 차곡차곡 모여서 더 자란 미래의 나에게 멋지고 오래 남는 선물이 되어 돌아온답니다.' }
+        ],
+        debate: {
+          q: '내 방에 놀지 않고 쌓여 있는 장난감을 보면 어떤 생각이 드나요? 앞으로는 어떤 물건을 고르면 좋을까요?',
+          agree: [
+            '안 놀고 쌓여 있는 장난감을 보니 아까워요. 그래서 앞으로는 꼭 오래 아낄 수 있는 물건만 고를 거예요.',
+            '당장 갖고 싶어도 한 살 많은 언니가 되어도 아낄까 하고 한 번 더 생각해 보고 살 거예요.',
+            '유행 따라 샀다가 버리면 돈이 아깝잖아요. 그래서 인내심을 길러 꼭 필요한 물건만 살래요.'
+          ],
+          disagree: [
+            '안 노는 장난감이 있어도 새 장난감이 눈에 보이면 갖고 싶어요. 그래서 앞으로도 마음에 드는 물건은 바로 살 거예요.',
+            '친구들이 다 가진 유행 장난감은 빨리 갖고 싶어서 고민하지 않고 살 거예요.',
+            '한 살 많은 언니가 되어도 아낄지 생각하면 아무것도 못 살 것 같아서, 그냥 갖고 싶은 걸 고를래요.'
+          ]
+        }
       }
     ];
 
@@ -1900,6 +2220,7 @@
     const LS_DEBATE = 'chaewon_debate_v1';
     const LS_READ = 'chaewon_news_state_v1';
     const LS_THUMB = 'chaewon_thumb_v1';
+    const LS_TOPIC = 'chaewon_topic_v1';
     const THUMB_GOAL = 3;
 
     function loadDebateStore() {
@@ -1907,6 +2228,25 @@
     }
     function saveDebateStore(store) {
       try { localStorage.setItem(LS_DEBATE, JSON.stringify(store)); } catch (e) {}
+    }
+
+    /* 주제는 DATA 배열 뒤로 갈수록 최신입니다(주제 01 → 02 … 순서로 덧붙입니다).
+       앱을 새로 열 때는 언제나 그 최신 주제(맨 뒤)가 첫 화면으로 열립니다.
+       마지막으로 보던 주제는 이어서 열지 않고, 이전 주제는 주제 목록(select)에서 골라 봅니다.
+       화면의 주제 목록(select)은 boot()에서 이 배열을 거꾸로 그려 최신 주제가 맨 위에 옵니다. */
+    function latestTopicIndex() { return DATA.length - 1; }
+
+    function loadTopicPrefs() {
+      try { return JSON.parse(localStorage.getItem(LS_TOPIC) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveTopicPrefs(patch) {
+      const prefs = loadTopicPrefs();
+      Object.keys(patch).forEach((k) => { prefs[k] = patch[k]; });
+      try { localStorage.setItem(LS_TOPIC, JSON.stringify(prefs)); } catch (e) {}
+    }
+    /* 첫 화면에 열 주제 번호: 앱을 새로 열면 언제나 가장 최신 주제 */
+    function pickInitialTopic() {
+      return latestTopicIndex();
     }
 
     /* ============================================================
@@ -1931,14 +2271,16 @@
     function onTopicChange(idx) {
       if (isRecording()) stopRecording();
       const next = Number(idx);
-      /* 없어진 주제 번호가 남아 있어도 오류 없이 첫 주제로 되돌립니다. */
-      cur = (Number.isInteger(next) && next >= 0 && next < DATA.length) ? next : 0;
+      /* 저장된 값이 이상하거나(예: 없어진 주제 번호) 범위를 벗어나면 최신 주제로 엽니다. */
+      cur = (Number.isInteger(next) && next >= 0 && next < DATA.length) ? next : latestTopicIndex();
+      saveTopicPrefs({ latestId: DATA[latestTopicIndex()].id, lastId: DATA[cur].id });
       renderNews();
       renderDialogue();
       renderThumb();
       renderVocab();
       initMatch();
       initQuiz();
+      initMcq();
       renderDebate();
       renderPrintSheet();
       if (currentTab === 'match') requestAnimationFrame(drawMatchLines);
@@ -2414,14 +2756,18 @@
     function renderVocab() {
       const t = DATA[cur];
       $('vocab-list').innerHTML = t.vocab.map((v) => {
-        const parts = v.parts.map((p) => '<span class="part"><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span>').join('');
+        const parts = (v.parts || []).map((p) => '<span class="part"><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span>').join('');
         /* 칩에는 한자를 빼고 한글 낱말만 보여 줍니다. */
-        const fam = v.fam.map((f) => '<span class="fam-chip">' + esc(f[1]) + '</span>').join('');
+        const fam = (v.fam || []).map((f) => '<span class="fam-chip">' + esc(f[1]) + '</span>').join('');
+        /* 한자가 없는 낱말(틈새·고무)은 한자 자리에 낱말의 갈래(순우리말·외래어)를 보여 줍니다. */
+        const mark = v.hanja || v.kind || '';
         return '<div class="vocab-card">' +
-          '<div class="vc-top"><span class="vc-word">' + esc(v.word) + '</span><span class="vc-hanja">' + esc(v.hanja) + '</span></div>' +
-          '<div class="vc-parts">' + parts + '</div>' +
+          '<div class="vc-top"><span class="vc-word">' + esc(v.word) + '</span>' + (mark ? '<span class="vc-hanja">' + esc(mark) + '</span>' : '') + '</div>' +
+          (parts ? '<div class="vc-parts">' + parts + '</div>' : '') +
           '<p class="vc-meaning">' + esc(v.meaning) + '</p>' +
-          '<div class="vc-fam"><span class="fam-label">이 한자가 들어간 말</span>' + fam + '</div>' +
+          (v.origin ? '<p class="vc-origin"><b>유래</b>' + esc(v.origin) + '</p>' : '') +
+          (v.example ? '<p class="vc-example"><b>예문</b>' + esc(v.example) + '</p>' : '') +
+          (fam ? '<div class="vc-fam"><span class="fam-label">이 한자가 들어간 말</span>' + fam + '</div>' : '') +
         '</div>';
       }).join('');
     }
@@ -2696,6 +3042,106 @@
     }
 
     /* ============================================================
+       8-2. 내용 이해 문제 (주제에 quiz 배열이 있을 때만 보입니다)
+       ============================================================ */
+    const MCQ_MARKS = ['①', '②', '③', '④', '⑤'];
+    const mcq = { solved: new Set(), tries: {}, total: 0 };
+
+    function initMcq() {
+      const t = DATA[cur];
+      const items = Array.isArray(t.quiz) ? t.quiz : [];
+      const card = $('comp-card');
+      mcq.solved = new Set();
+      mcq.tries = {};
+      mcq.total = items.length;
+
+      if (!items.length) {
+        card.classList.add('hidden');
+        $('mcq-list').innerHTML = '';
+        $('mcq-result').classList.add('hidden');
+        $('mcq-result').innerHTML = '';
+        return;
+      }
+      card.classList.remove('hidden');
+
+      $('mcq-list').innerHTML = items.map((item, i) =>
+        '<div class="mcq-item" id="mcq-' + i + '">' +
+          '<p class="mcq-q"><span class="ch-num">' + (i + 1) + '</span><span>' + esc(item.q) + '</span></p>' +
+          '<div class="mcq-choices">' +
+            item.choices.map((c, j) =>
+              '<button type="button" class="mcq-choice" id="mcq-' + i + '-' + j + '" onclick="pickMcq(' + i + ',' + j + ')">' +
+                '<span class="mcq-num">' + MCQ_MARKS[j] + '</span><span>' + esc(c) + '</span>' +
+              '</button>'
+            ).join('') +
+          '</div>' +
+          '<p class="mcq-fb" id="mcq-fb-' + i + '" role="status" aria-live="polite"></p>' +
+        '</div>'
+      ).join('');
+
+      $('mcq-total').textContent = String(mcq.total);
+      $('mcq-score').textContent = '0';
+      $('mcq-result').classList.add('hidden');
+      $('mcq-result').innerHTML = '';
+    }
+
+    function pickMcq(i, j) {
+      const t = DATA[cur];
+      const item = (t.quiz || [])[i];
+      const box = $('mcq-' + i);
+      const fb = $('mcq-fb-' + i);
+      if (!item || !box || !fb) return;
+      if (box.classList.contains('ok') || box.classList.contains('revealed')) return;
+      const btn = $('mcq-' + i + '-' + j);
+      if (!btn || btn.disabled) return;
+
+      if (j === item.answer) {
+        box.classList.remove('ng');
+        box.classList.add('ok');
+        Array.prototype.forEach.call(box.querySelectorAll('.mcq-choice'), (b) => { b.classList.remove('wrong'); b.disabled = true; });
+        btn.classList.add('correct');
+        mcq.solved.add(i);
+        fb.className = 'mcq-fb ok';
+        fb.textContent = '정답이에요! ' + (item.explain || '');
+        $('mcq-score').textContent = String(mcq.solved.size);
+        if (mcq.solved.size === mcq.total) finishMcq();
+        return;
+      }
+
+      mcq.tries[i] = (mcq.tries[i] || 0) + 1;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+
+      if (mcq.tries[i] >= 2) {
+        /* 두 번 틀리면 정답을 보여 주고 해설을 읽게 합니다 */
+        box.classList.remove('ng');
+        box.classList.add('revealed');
+        const ans = $('mcq-' + i + '-' + item.answer);
+        if (ans) ans.classList.add('correct');
+        Array.prototype.forEach.call(box.querySelectorAll('.mcq-choice'), (b) => { b.disabled = true; });
+        fb.className = 'mcq-fb ng';
+        fb.textContent = '정답은 ' + MCQ_MARKS[item.answer] + ' ‘' + item.choices[item.answer] + '’이에요. ' + (item.explain || '');
+        return;
+      }
+
+      box.classList.remove('ng');
+      void box.offsetWidth;
+      box.classList.add('ng');
+      setTimeout(() => box.classList.remove('ng'), 480);
+      fb.className = 'mcq-fb ng';
+      fb.textContent = '아쉬워요. 기사를 다시 떠올려 보고 다른 보기를 골라 보세요.';
+    }
+
+    function finishMcq() {
+      const box = $('mcq-result');
+      box.innerHTML =
+        '<div class="mr-title">🎉 내용 이해 문제 완성!</div>' +
+        '<p>문제 ' + mcq.total + '개를 모두 맞혔어요. 오늘의 뉴스를 참 잘 읽었어요.</p>' +
+        '<button type="button" class="btn btn-primary" onclick="initMcq()">🔁 다시 풀기</button>';
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ============================================================
        9. 토론대장
        ============================================================ */
     let stance = {};
@@ -2858,14 +3304,17 @@
       $('ps-vocab-count').textContent = '낱말 ' + t.vocab.length + '개';
 
       $('ps-vocab').innerHTML = t.vocab.map((v) => {
-        const parts = v.parts.map((p) => '<b>' + esc(p[0]) + '</b> ' + esc(p[1])).join(' · ');
-        const fam = v.fam.map((f) => esc(f[1])).join(' · ');
+        const parts = (v.parts || []).map((p) => '<b>' + esc(p[0]) + '</b> ' + esc(p[1])).join(' · ');
+        const fam = (v.fam || []).map((f) => esc(f[1])).join(' · ');
+        /* 한자가 없는 낱말은 그 자리에 낱말의 갈래(순우리말·외래어)를 적습니다. */
+        const mark = v.hanja || v.kind || '';
         return '<li>' +
           '<div class="ps-vrow"><span class="ps-word">' + esc(v.word) + '</span>' +
-            '<span class="ps-hanja">' + esc(v.hanja) + '</span>' +
-            '<span class="ps-parts">' + parts + '</span></div>' +
+            (mark ? '<span class="ps-hanja">' + esc(mark) + '</span>' : '') +
+            (parts ? '<span class="ps-parts">' + parts + '</span>' : '') + '</div>' +
           '<div class="ps-mean">' + esc(v.meaning) + '</div>' +
-          '<div class="ps-fam"><b>이 한자가 들어간 말</b> ' + fam + '</div>' +
+          (v.origin ? '<div class="ps-origin"><b>유래</b> ' + esc(v.origin) + '</div>' : '') +
+          (fam ? '<div class="ps-fam"><b>이 한자가 들어간 말</b> ' + fam + '</div>' : '') +
         '</li>';
       }).join('');
 
@@ -2959,8 +3408,11 @@
 
     function boot() {
       const sel = $('topic-select');
-      sel.innerHTML = DATA.map((t, i) => '<option value="' + i + '">' + esc(t.menu) + '</option>').join('');
-      sel.value = '0';
+      /* 목록은 최신 회차가 맨 위에 오도록 DATA를 거꾸로 그립니다(option 값은 DATA의 실제 번호). */
+      sel.innerHTML = DATA.map((t, i) => ({ t: t, i: i })).reverse()
+        .map((x) => '<option value="' + x.i + '">' + esc(x.t.menu) + '</option>').join('');
+      cur = pickInitialTopic();   /* 새 주제가 배포됐으면 그 주제부터 */
+      sel.value = String(cur);
       sel.addEventListener('change', () => onTopicChange(sel.value));
       renderNews();
       renderDialogue();
@@ -2969,6 +3421,7 @@
       switchTab('news');
       initMatch();
       initQuiz();
+      initMcq();
       renderDebate();
       renderPrintSheet();
     }
